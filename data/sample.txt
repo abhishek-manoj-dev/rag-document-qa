@@ -1,0 +1,5 @@
+RAG stands for Retrieval-Augmented Generation. It is a technique where a language model answers questions using documents retrieved from a knowledge base, instead of only using what it learned during training. This reduces wrong answers and lets the system use private or updated company data.
+
+Documents are split into small chunks before indexing. Chunking matters because embeddings work better on focused pieces of text. If chunks are too large, the meaning becomes mixed. If chunks are too small, important context is lost. A small overlap between chunks helps keep sentences complete.
+
+In a production RAG system, chunks are converted into vector embeddings and stored in a vector database such as FAISS, Chroma, or pgvector. At question time, the question is embedded and the most similar chunks are retrieved. Those chunks are added to the prompt as context, and the LLM writes the final answer with sources.
